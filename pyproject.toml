@@ -1,0 +1,40 @@
+[project]
+name = "fish-tank-rl"
+version = "0.1.0"
+description = "A headless 3D multi-agent predator-prey reinforcement learning environment"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "torch>=2.4",
+]
+
+[project.scripts]
+fish-tank-viewer = "fish_tank.viewer_server:main"
+fish-tank-evaluate = "fish_tank.evaluation:main"
+fish-tank-benchmark = "fish_tank.benchmark:main"
+fish-tank-record = "fish_tank.record:main"
+fish-tank-train = "fish_tank.train:main"
+fish-tank-experiments = "fish_tank.experiments:main"
+fish-tank-imitation = "fish_tank.imitation:main"
+fish-tank-recurrent-benchmark = "fish_tank.recurrent_benchmark:main"
+fish-tank-desktop = "fish_tank.desktop:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+viewer = ["websockets>=14.0"]
+desktop = ["pywebview>=5.2"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fish_tank*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
