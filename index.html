@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="description" content="A performant cubic 3D environment for reinforcement learning agents." />
+    <title>Fish Tank — Simulation Environment</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Empty cubic simulation environment"></canvas>
+
+      <header class="toolbar">
+        <div class="identity">
+          <span class="cube-mark" aria-hidden="true"></span>
+          <div>
+            <strong>FISH TANK</strong>
+            <small>3D RL ENVIRONMENT</small>
+          </div>
+        </div>
+
+        <div class="status"><i></i><span id="status-label">RUNNING</span></div>
+
+        <div class="toolbar-actions">
+          <button id="reset-view" type="button">RESET VIEW</button>
+          <button id="pause-button" type="button"><span>Ⅱ</span> PAUSE</button>
+        </div>
+      </header>
+
+      <aside class="panel" aria-label="Simulation information">
+        <div class="panel-title">WORLD</div>
+        <dl>
+          <div><dt>Bounds</dt><dd id="world-bounds">100 × 100 × 100</dd></div>
+          <div><dt>Boundary</dt><dd>Reflective</dd></div>
+          <div><dt>Fixed step</dt><dd>60 Hz</dd></div>
+          <div><dt>Stream</dt><dd id="stream-mode">—</dd></div>
+          <div><dt>Policy</dt><dd id="policy-name">—</dd></div>
+          <div><dt>Prey</dt><dd id="prey-count">0</dd></div>
+          <div><dt>Predators</dt><dd id="predator-count">0</dd></div>
+          <div><dt>Food</dt><dd id="food-count">0</dd></div>
+          <div><dt>Food eaten</dt><dd id="food-consumed">0</dd></div>
+          <div><dt>Captures</dt><dd id="capture-count">0</dd></div>
+          <div><dt>Failed attacks</dt><dd id="failed-attacks">0</dd></div>
+          <div><dt>Prey births</dt><dd id="prey-births">0</dd></div>
+          <div><dt>Predator births</dt><dd id="predator-births">0</dd></div>
+          <div><dt>Step</dt><dd id="step-count">0</dd></div>
+          <div><dt>Render calls</dt><dd id="draw-calls">—</dd></div>
+          <div><dt>Frame rate</dt><dd id="fps">—</dd></div>
+        </dl>
+        <div id="replay-controls" hidden>
+          <label for="replay-seek">Replay frame <span id="replay-frame">0 / 0</span></label>
+          <input id="replay-seek" type="range" min="0" max="0" value="0" />
+        </div>
+        <div id="live-controls">
+          <div class="control-row">
+            <label for="prey-slider">Prey <span id="prey-slider-value">24</span></label>
+            <input id="prey-slider" type="range" min="0" max="128" step="1" value="24" />
+          </div>
+          <div class="control-row">
+            <label for="predator-slider">Predators <span id="predator-slider-value">4</span></label>
+            <input id="predator-slider" type="range" min="0" max="32" step="1" value="4" />
+          </div>
+          <div class="control-row">
+            <label for="food-slider">Food <span id="food-slider-value">80</span></label>
+            <input id="food-slider" type="range" min="0" max="120" step="1" value="80" />
+          </div>
+          <div class="control-row">
+            <label for="world-size-slider">World size <span id="world-size-slider-value">100</span></label>
+            <input id="world-size-slider" type="range" min="40" max="240" step="1" value="100" />
+          </div>
+          <button id="apply-live-config" type="button">APPLY CONFIG</button>
+        </div>
+      </aside>
+
+      <aside class="diagnostics" aria-label="Recent ecosystem metrics">
+        <div class="panel-title">RECENT METRICS</div>
+        <canvas id="metric-chart" width="440" height="180"></canvas>
+        <div class="chart-legend">
+          <span class="prey-key">Prey</span><span class="predator-key">Predators</span>
+          <span class="food-key">Food</span><span class="capture-key">Captures</span>
+          <span class="prey-key">Prey births</span><span class="predator-key">Predator births</span>
+        </div>
+      </aside>
+
+      <aside class="inspector" aria-label="Selected agent inspection">
+        <div class="panel-title">AGENT INSPECTOR</div>
+        <div id="inspector-empty">Click a prey or predator point</div>
+        <div id="inspector-content" hidden>
+          <div class="agent-heading">
+            <strong id="agent-name">—</strong><span id="agent-alive">—</span>
+          </div>
+          <dl>
+            <div><dt>Position</dt><dd id="agent-position">—</dd></div>
+            <div><dt>Velocity</dt><dd id="agent-velocity">—</dd></div>
+            <div><dt>Energy</dt><dd id="agent-energy">—</dd></div>
+            <div><dt>Reward</dt><dd id="agent-reward">—</dd></div>
+            <div><dt>Action</dt><dd id="agent-action">—</dd></div>
+            <div><dt>Attack cooldown</dt><dd id="agent-cooldown">—</dd></div>
+            <div><dt>Heritable traits</dt><dd id="agent-traits">—</dd></div>
+            <div><dt>Recurrent state</dt><dd id="agent-recurrent">—</dd></div>
+          </dl>
+          <div class="observation-title">OBSERVATION <span id="observation-size"></span></div>
+          <pre id="agent-observation">—</pre>
+        </div>
+      </aside>
+
+      <div class="axis-key" aria-hidden="true">
+        <span class="x">X</span><span class="y">Y</span><span class="z">Z</span>
+      </div>
+
+      <div class="help">
+        <span>LEFT DRAG</span> Rotate
+        <span>SCROLL</span> Zoom
+        <span>RIGHT DRAG</span> Pan
+        <span>CLICK FISH</span> Inspect
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
