@@ -1,0 +1,21 @@
+{
+  "name": "fish-tank-rl-environment",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "viewer": "python -m fish_tank.launch",
+    "desktop": "python -m fish_tank.desktop",
+    "desktop:app": "./scripts/build_macos_app.sh",
+    "build": "vite build",
+    "test": "node --test tests_js/*.test.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.4"
+  }
+}
