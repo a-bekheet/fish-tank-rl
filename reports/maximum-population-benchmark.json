@@ -1,0 +1,22 @@
+{
+  "date": "2026-07-16",
+  "command": "uv run python -m fish_tank.benchmark --prey 128 --predators 32 --food 120 --steps 200 --warmup 20",
+  "scope": "single development-host run; throughput is hardware-dependent",
+  "config": {
+    "prey": 128,
+    "predators": 32,
+    "food": 120,
+    "max_prey": 128,
+    "max_predators": 32,
+    "max_food": 120
+  },
+  "benchmark": {
+    "steps": 200,
+    "entities": 280,
+    "steps_per_second": 157.8177073462293,
+    "milliseconds_per_step": 6.336424580076709,
+    "realtime_factor_at_60_hz": 2.630295122437155,
+    "food_consumed": 8,
+    "captures": 3
+  }
+}

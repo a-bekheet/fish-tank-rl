@@ -1,0 +1,4195 @@
+{
+  "protocol": 1,
+  "config": {
+    "world_size": 100.0,
+    "physics_hz": 60,
+    "episode_seconds": 60.0,
+    "seed": 1,
+    "stage": "ecosystem",
+    "population": {
+      "prey": 24,
+      "predators": 4,
+      "food": 80,
+      "max_prey": 128,
+      "max_predators": 32,
+      "max_food": 120
+    },
+    "sensors": {
+      "horizontal_fov_degrees": 140.0,
+      "vertical_fov_degrees": 100.0,
+      "prey_vision_distance": 32.0,
+      "predator_vision_distance": 40.0,
+      "proximity_radius": 2.0,
+      "food_slots": 8,
+      "prey_slots": 6,
+      "predator_slots": 4,
+      "observation_noise_std": 0.0
+    },
+    "movement": {
+      "prey_max_speed": 12.0,
+      "predator_max_speed": 13.5,
+      "prey_acceleration": 20.0,
+      "predator_acceleration": 22.0,
+      "prey_turn_rate": 2.8,
+      "predator_turn_rate": 2.4,
+      "linear_drag": 0.55,
+      "maximum_pitch_degrees": 85.0
+    },
+    "energy": {
+      "initial": 1.0,
+      "maximum": 1.0,
+      "baseline_cost": 0.003,
+      "velocity_squared_cost": 0.004,
+      "acceleration_squared_cost": 0.006,
+      "attack_cost": 0.025,
+      "food_gain": 0.22,
+      "prey_capture_gain": 0.48
+    },
+    "food": {
+      "radius": 0.45,
+      "drift_strength": 0.55,
+      "drift_damping": 0.8,
+      "lifetime_seconds": 80.0,
+      "spatial_distribution": "uniform",
+      "cluster_count": 4,
+      "cluster_spread_fraction": 0.07,
+      "depth_bias_exponent": 2.5
+    },
+    "ecology": {
+      "enabled": false,
+      "food_spawn_rate_per_second": 2.0,
+      "prey_meals_per_offspring": 4,
+      "predator_captures_per_offspring": 2,
+      "prey_parent_min_energy": 0.65,
+      "predator_parent_min_energy": 0.65,
+      "prey_parent_energy_cost": 0.3,
+      "predator_parent_energy_cost": 0.35,
+      "prey_offspring_energy_fraction": 0.5,
+      "predator_offspring_energy_fraction": 0.5,
+      "offspring_spawn_jitter": 1.5
+    },
+    "fish": {
+      "prey_radius": 0.65,
+      "predator_radius": 0.9,
+      "attack_radius": 2.4,
+      "attack_cone_degrees": 55.0,
+      "attack_threshold": 0.5,
+      "attack_cooldown_seconds": 1.0
+    },
+    "rewards": {
+      "food": 1.0,
+      "food_approach_potential": 0.2,
+      "prey_evasion_potential": 0.1,
+      "prey_survival_per_second": 0.01,
+      "prey_death": -1.0,
+      "predator_capture": 2.0,
+      "predator_approach_potential": 0.2,
+      "predator_survival_per_second": 0.005,
+      "predator_death": -1.0,
+      "failed_attack": -0.02
+    }
+  },
+  "episodes": [
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16001,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 17,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5795415043830872,
+      "mean_predator_energy": 0.4264122545719147,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.991427136585116,
+      "predator_energy_spent": 2.294355501420796,
+      "prey_energy_spent_per_food": 0.705378066857948,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 3709,
+      "mean_prey_evasion_progress": -0.04950875778280522,
+      "predator_prey_tracking_transitions": 9249,
+      "mean_predator_closing_progress": 0.06470362201022102,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16002,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 12,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5710252523422241,
+      "mean_predator_energy": 0.42998555302619934,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.834584427298978,
+      "predator_energy_spent": 2.280056588992011,
+      "prey_energy_spent_per_food": 0.9862153689415815,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 3440,
+      "mean_prey_evasion_progress": -0.05220682191294293,
+      "predator_prey_tracking_transitions": 9417,
+      "mean_predator_closing_progress": 0.06657244668741623,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16003,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 14,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5698515772819519,
+      "mean_predator_energy": 0.42529594898223877,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 12.069116950500757,
+      "predator_energy_spent": 2.298820427735336,
+      "prey_energy_spent_per_food": 0.8620797821786255,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 3413,
+      "mean_prey_evasion_progress": -0.05798939718307374,
+      "predator_prey_tracking_transitions": 10699,
+      "mean_predator_closing_progress": 0.055686405612237096,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16004,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 10,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5165545344352722,
+      "mean_predator_energy": 0.43992581963539124,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 12.073609284474514,
+      "predator_energy_spent": 2.240296439238591,
+      "prey_energy_spent_per_food": 1.2073609284474514,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 2882,
+      "mean_prey_evasion_progress": -0.057593142630572455,
+      "predator_prey_tracking_transitions": 8425,
+      "mean_predator_closing_progress": 0.07572807603490812,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16005,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 14,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.580534040927887,
+      "mean_predator_energy": 0.42177316546440125,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.814603787963279,
+      "predator_energy_spent": 2.312909461907111,
+      "prey_energy_spent_per_food": 0.8439002705688056,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 4392,
+      "mean_prey_evasion_progress": -0.054936488822292545,
+      "predator_prey_tracking_transitions": 10950,
+      "mean_predator_closing_progress": 0.04379591906996078,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16006,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 12,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5626453161239624,
+      "mean_predator_energy": 0.42177870869636536,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.910810080124065,
+      "predator_energy_spent": 2.312884572194889,
+      "prey_energy_spent_per_food": 0.9925675066770054,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 3199,
+      "mean_prey_evasion_progress": -0.05042506460474223,
+      "predator_prey_tracking_transitions": 10011,
+      "mean_predator_closing_progress": 0.05393075846539738,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16007,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 15,
+      "captures": 1,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 1.0,
+      "prey_survival_fraction": 0.9583333333333334,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 58.08331298828125,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5600684285163879,
+      "mean_predator_energy": 0.45929205417633057,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 23,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.592937246896327,
+      "predator_energy_spent": 2.3267102826270274,
+      "prey_energy_spent_per_food": 0.7728624831264218,
+      "predator_energy_spent_per_capture": 2.3267102826270274,
+      "prey_predator_detection_transitions": 3971,
+      "mean_prey_evasion_progress": -0.059882339228013094,
+      "predator_prey_tracking_transitions": 10743,
+      "mean_predator_closing_progress": 0.052214514684335356,
+      "predator_attack_command_fraction": 6.944444444444444e-05,
+      "predator_attack_attempts_per_minute": 0.2500000000000088,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16008,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 14,
+      "captures": 1,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 1.0,
+      "prey_survival_fraction": 0.9583333333333334,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 58.2249755859375,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5583252310752869,
+      "mean_predator_energy": 0.4615900218486786,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 23,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.575075614382513,
+      "predator_energy_spent": 2.3485291284509002,
+      "prey_energy_spent_per_food": 0.8267911153130366,
+      "predator_energy_spent_per_capture": 2.3485291284509002,
+      "prey_predator_detection_transitions": 4910,
+      "mean_prey_evasion_progress": -0.06062436476501574,
+      "predator_prey_tracking_transitions": 10834,
+      "mean_predator_closing_progress": 0.05909829649050253,
+      "predator_attack_command_fraction": 6.944444444444444e-05,
+      "predator_attack_attempts_per_minute": 0.2500000000000088,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16009,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 18,
+      "captures": 0,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 0.0,
+      "prey_survival_fraction": 1.0,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 59.9992561340332,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.5872505903244019,
+      "mean_predator_energy": 0.4218592345714569,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 24,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.854801555047743,
+      "predator_energy_spent": 2.312565430882387,
+      "prey_energy_spent_per_food": 0.6586000863915413,
+      "predator_energy_spent_per_capture": null,
+      "prey_predator_detection_transitions": 3042,
+      "mean_prey_evasion_progress": -0.06747086059098804,
+      "predator_prey_tracking_transitions": 10063,
+      "mean_predator_closing_progress": 0.04236735070804876,
+      "predator_attack_command_fraction": 0.0,
+      "predator_attack_attempts_per_minute": 0.0,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        }
+      ]
+    },
+    {
+      "policy": "predator-checkpoint",
+      "stage": "ecosystem",
+      "seed": 16010,
+      "steps": 3600,
+      "elapsed_seconds": 60.0,
+      "food_consumed": 18,
+      "captures": 1,
+      "failed_attacks": 0,
+      "prey_births": 0,
+      "predator_births": 0,
+      "attack_precision": 1.0,
+      "prey_survival_fraction": 0.9583333333333334,
+      "predator_survival_fraction": 1.0,
+      "mean_prey_survival_seconds": 58.6242790222168,
+      "mean_predator_survival_seconds": 59.9992561340332,
+      "mean_prey_energy": 0.6069231033325195,
+      "mean_predator_energy": 0.5044587850570679,
+      "peak_food_population": 80,
+      "peak_prey_population": 24,
+      "peak_predator_population": 4,
+      "final_food_population": 80,
+      "final_prey_population": 23,
+      "final_predator_population": 4,
+      "terminated": false,
+      "truncated": true,
+      "prey_energy_spent": 11.61803716875147,
+      "predator_energy_spent": 2.2683776421530637,
+      "prey_energy_spent_per_food": 0.6454465093750817,
+      "predator_energy_spent_per_capture": 2.2683776421530637,
+      "prey_predator_detection_transitions": 3165,
+      "mean_prey_evasion_progress": -0.05105944994313269,
+      "predator_prey_tracking_transitions": 8404,
+      "mean_predator_closing_progress": 0.06984721347583242,
+      "predator_attack_command_fraction": 6.944444444444444e-05,
+      "predator_attack_attempts_per_minute": 0.2500000000000088,
+      "prey_collapse_seconds": null,
+      "predator_collapse_seconds": null,
+      "population_curve": [
+        {
+          "elapsed_seconds": 0.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 1.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 3.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 4.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 5.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 6.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 7.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 8.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 9.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 10.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 11.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 12.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 13.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 14.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 15.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 16.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 17.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 18.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 19.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 20.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 21.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 22.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 23.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 24.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 25.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 26.0,
+          "food": 80,
+          "prey": 24,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 27.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 28.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 29.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 30.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 31.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 32.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 33.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 34.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 35.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 36.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 37.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 38.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 39.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 40.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 41.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 42.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 43.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 44.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 45.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 46.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 47.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 48.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 49.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 50.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 51.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 52.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 53.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 54.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 55.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 56.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 57.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 58.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 59.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        },
+        {
+          "elapsed_seconds": 60.0,
+          "food": 80,
+          "prey": 23,
+          "predators": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "policy": "predator-checkpoint",
+    "episodes": 10,
+    "mean_food_consumed": 14.4,
+    "mean_captures": 0.3,
+    "mean_attack_precision": 0.3,
+    "mean_prey_births": 0.0,
+    "mean_predator_births": 0.0,
+    "mean_prey_survival_fraction": 0.9875000000000002,
+    "mean_predator_survival_fraction": 1.0,
+    "mean_prey_survival_seconds": 59.4927360534668,
+    "mean_predator_survival_seconds": 59.9992561340332,
+    "mean_peak_food_population": 80.0,
+    "mean_peak_prey_population": 24.0,
+    "mean_peak_predator_population": 4.0,
+    "mean_final_food_population": 80.0,
+    "mean_final_prey_population": 23.7,
+    "mean_final_predator_population": 4.0,
+    "mean_prey_energy_spent": 11.833500325202476,
+    "mean_predator_energy_spent": 2.2995505475602114,
+    "mean_prey_energy_spent_per_food": 0.8501202117877499,
+    "mean_predator_energy_spent_per_capture": 2.3145390177436638,
+    "mean_prey_predator_detection_transitions": 3612.3,
+    "mean_prey_evasion_progress": -0.05616966874635787,
+    "mean_predator_prey_tracking_transitions": 9879.5,
+    "mean_predator_closing_progress": 0.058394460323885976,
+    "mean_predator_attack_command_fraction": 2.0833333333333333e-05,
+    "mean_predator_attack_attempts_per_minute": 0.07500000000000265,
+    "mean_prey_collapse_seconds": null,
+    "mean_predator_collapse_seconds": null
+  }
+}

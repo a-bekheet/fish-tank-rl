@@ -1,0 +1,48 @@
+{
+  "protocol": 1,
+  "prey_policy": "heuristic-fixed",
+  "seeds": [5101, 5102, 5103, 5104, 5105],
+  "capture_interval": "normal-95-percent-confidence-margin",
+  "precision": "pooled-captures-over-captures-plus-failed-attacks",
+  "policies": {
+    "random": null,
+    "heuristic": null,
+    "bc-v1": "checkpoints/predator-bc-v1/predator.pt",
+    "update10": "checkpoints/predator-dense-v1/predator-update-000010.pt",
+    "update20": "checkpoints/predator-dense-v1/predator-update-000020.pt",
+    "update30": "checkpoints/predator-dense-v1/predator-update-000030.pt",
+    "update40": "checkpoints/predator-dense-v1/predator-update-000040.pt"
+  },
+  "scenarios": {
+    "dense40": {
+      "world_size": 40,
+      "prey": 48,
+      "predators": 8,
+      "food": 80,
+      "episode_seconds": 30
+    },
+    "default100": {
+      "world_size": 100,
+      "prey": 24,
+      "predators": 4,
+      "food": 80,
+      "episode_seconds": 60
+    }
+  },
+  "results": [
+    {"scenario": "dense40", "policy": "random", "source": "dense40-random.json", "mean_captures": 0.0, "capture_ci95_margin": 0.0, "mean_failed_attacks": 227.6, "pooled_attack_precision": 0.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "heuristic", "source": "dense40-heuristic.json", "mean_captures": 11.2, "capture_ci95_margin": 2.93, "mean_failed_attacks": 1.0, "pooled_attack_precision": 0.9180327869, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "bc-v1", "source": "dense40-bc-v1.json", "mean_captures": 4.4, "capture_ci95_margin": 1.47, "mean_failed_attacks": 0.6, "pooled_attack_precision": 0.88, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "update10", "source": "dense40-update10.json", "mean_captures": 5.4, "capture_ci95_margin": 2.02, "mean_failed_attacks": 0.8, "pooled_attack_precision": 0.8709677419, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "update20", "source": "dense40-update20.json", "mean_captures": 3.8, "capture_ci95_margin": 2.27, "mean_failed_attacks": 6.0, "pooled_attack_precision": 0.3877551020, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "update30", "source": "dense40-update30.json", "mean_captures": 5.6, "capture_ci95_margin": 2.02, "mean_failed_attacks": 6.6, "pooled_attack_precision": 0.4590163934, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "dense40", "policy": "update40", "source": "dense40-update40.json", "mean_captures": 5.0, "capture_ci95_margin": 1.96, "mean_failed_attacks": 7.6, "pooled_attack_precision": 0.3968253968, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "random", "source": "default100-random.json", "mean_captures": 0.0, "capture_ci95_margin": 0.0, "mean_failed_attacks": 132.0, "pooled_attack_precision": 0.0, "mean_predator_survival_fraction": 0.0},
+    {"scenario": "default100", "policy": "heuristic", "source": "default100-heuristic.json", "mean_captures": 1.4, "capture_ci95_margin": 1.33, "mean_failed_attacks": 0.0, "pooled_attack_precision": 1.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "bc-v1", "source": "default100-bc-v1.json", "mean_captures": 0.0, "capture_ci95_margin": 0.0, "mean_failed_attacks": 0.0, "pooled_attack_precision": 0.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "update10", "source": "default100-update10.json", "mean_captures": 0.2, "capture_ci95_margin": 0.39, "mean_failed_attacks": 0.0, "pooled_attack_precision": 1.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "update20", "source": "default100-update20.json", "mean_captures": 0.0, "capture_ci95_margin": 0.0, "mean_failed_attacks": 8.4, "pooled_attack_precision": 0.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "update30", "source": "default100-update30.json", "mean_captures": 0.0, "capture_ci95_margin": 0.0, "mean_failed_attacks": 27.2, "pooled_attack_precision": 0.0, "mean_predator_survival_fraction": 1.0},
+    {"scenario": "default100", "policy": "update40", "source": "default100-update40.json", "mean_captures": 0.2, "capture_ci95_margin": 0.39, "mean_failed_attacks": 26.0, "pooled_attack_precision": 0.0076335878, "mean_predator_survival_fraction": 1.0}
+  ]
+}

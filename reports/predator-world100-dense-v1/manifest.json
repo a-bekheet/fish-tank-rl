@@ -1,0 +1,64 @@
+{
+  "protocol": 1,
+  "purpose": "world-100 high-population predator transfer curriculum",
+  "training": {
+    "stage": "ecosystem",
+    "seed": 7101,
+    "world_size": 100.0,
+    "prey": 64,
+    "predators": 12,
+    "food": 120,
+    "ecology": false,
+    "episode_seconds": 180.0,
+    "environments": 8,
+    "horizon": 128,
+    "new_updates": 40,
+    "environment_steps": 40960,
+    "backend": "process",
+    "learning_rate": 0.00003,
+    "epochs": 2,
+    "minibatch_size": 1024,
+    "prey_frozen": true,
+    "prey_hidden_sizes": [128, 128],
+    "predator_hidden_sizes": [256, 256],
+    "prey_checkpoint": "checkpoints/foraging-v1-shaped/prey-update-000040.pt",
+    "predator_initial_checkpoint": "checkpoints/predator-dense-v1/predator-update-000010.pt",
+    "training_log": "training.jsonl",
+    "observed_captures": 5,
+    "observed_failed_attacks": 6991,
+    "completed_episodes": 15
+  },
+  "evaluation": {
+    "prey_policy": "heuristic-fixed",
+    "deterministic_predator_actions": true,
+    "seeds": [7201, 7202, 7203, 7204, 7205],
+    "episode_seconds": 60.0,
+    "capture_interval": "normal-95-percent-confidence-margin",
+    "precision": "pooled-captures-over-captures-plus-failed-attacks",
+    "scenarios": {
+      "dense100": {"world_size": 100.0, "prey": 64, "predators": 12, "food": 120},
+      "default100": {"world_size": 100.0, "prey": 24, "predators": 4, "food": 80}
+    }
+  },
+  "policies": {
+    "random": null,
+    "heuristic": null,
+    "calibrated-bc": "checkpoints/predator-bc-v1-calibrated/predator.pt",
+    "prior-v1-update10": "checkpoints/predator-dense-v1/predator-update-000010.pt",
+    "prior-v3-update20": "checkpoints/predator-dense-v3/predator-update-000020.pt",
+    "update10": "checkpoints/predator-world100-dense-v1/predator-update-000010.pt",
+    "update20": "checkpoints/predator-world100-dense-v1/predator-update-000020.pt",
+    "update30": "checkpoints/predator-world100-dense-v1/predator-update-000030.pt",
+    "update40": "checkpoints/predator-world100-dense-v1/predator-update-000040.pt"
+  },
+  "checkpoint_sha256": {
+    "prey": "7384e0adeec115b7064ca805ddf7852301d95a5a56f506816d3fa81c02fea01e",
+    "initial_predator": "2d871ade63c09a7c62aa4418deeca519123a00146dc63ca431b2a44586f090ca",
+    "calibrated_bc": "193a0bb5e02f2065aab4c2e029e2954b43b97ca0d8a461727731cbbac1e6fa37",
+    "prior_v3_update20": "ccbf5c9516c7917a98c4ece122420915392d106c09eed7d01a998b02da59cfbc",
+    "update10": "8454a50a7b54e4147f3166296592060d6cf37359fb15bd4b6d6f2c114f8bc3cf",
+    "update20": "0082d9de0a4558c2119f16508d9c24abc9769c6fb8a609cf302e549067c266b8",
+    "update30": "f534b4266299174d56f104ab41586f3800ff1451eb564e7740f43b4bd565f095",
+    "update40": "4534ba7136f7842cc0db708e8d9ef3b3c6067e9b09daed810ab39ab1a98fefba"
+  }
+}

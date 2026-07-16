@@ -1,0 +1,15 @@
+{
+  "horizon": 128,
+  "capacity_sequences": 128,
+  "active_sequences": 24,
+  "inactive_sequences": 104,
+  "hidden_size": 128,
+  "encoder_size": 128,
+  "minibatch_size": 1024,
+  "repeats": 3,
+  "optimized_updates": 3,
+  "capacity_scan_updates": 11,
+  "optimized_median_seconds": 0.2994133750034962,
+  "capacity_scan_median_seconds": 1.322301417007111,
+  "speedup": 4.416307110501228
+}
